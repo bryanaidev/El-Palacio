@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu – El Palacio Restaurante y Cafetería</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --dark:#160c05; --dark2:#271308; --gold:#c8973a; --gold2:#e0b05a;
+      --cream:#f5ede0; --muted:rgba(245,237,224,.5); --light:#fdf6eb;
+      --text:#2a160a; --textm:#6b5240; --red:#9b2d1f;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito Sans',sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden}
+
+    /* TOP BAR */
+    .topbar{
+      position:fixed;top:0;left:0;right:0;z-index:300;
+      background:rgba(22,12,5,.97);
+      border-bottom:1px solid rgba(200,151,58,.2);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.85rem 2rem;gap:1rem;
+    }
+    .back-btn{
+      display:flex;align-items:center;gap:.5rem;
+      color:var(--gold);text-decoration:none;
+      font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      transition:opacity .2s;
+    }
+    .back-btn:hover{opacity:.7}
+    .topbar-title{
+      font-family:'Fraunces',serif;font-size:1.1rem;color:var(--cream);
+    }
+    .order-btn{
+      background:var(--gold);color:var(--dark);
+      font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      padding:.5rem 1.1rem;text-decoration:none;transition:background .2s;
+      white-space:nowrap;
+    }
+    .order-btn:hover{background:var(--gold2)}
+
+    /* CATEGORY NAV */
+    .cat-nav{
+      position:fixed;top:52px;left:0;right:0;z-index:200;
+      background:var(--dark2);
+      border-bottom:1px solid rgba(200,151,58,.12);
+      overflow-x:auto;
+      scrollbar-width:none;
+    }
+    .cat-nav::-webkit-scrollbar{display:none}
+    .cat-nav-inner{
+      display:flex;gap:0;min-width:max-content;padding:0 1rem;
+    }
+    .cat-link{
+      display:block;padding:.75rem 1rem;
+      font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      color:rgba(245,237,224,.45);text-decoration:none;
+      border-bottom:2px solid transparent;white-space:nowrap;
+      transition:all .2s;
+    }
+    .cat-link:hover,.cat-link.active{color:var(--gold);border-color:var(--gold)}
+
+    /* MAIN */
+    main{padding-top:100px}
+
+    /* HERO STRIP */
+    .menu-hero{
+      background-color:#1e0e05;
+      background-image: url('https://images.unsplash.com/photo-1747671730852-357e42bb9372?auto=format&fit=crop&w=1200&q=80');
+      background-size:cover;
+      background-position:center 30%;
+      padding:3.5rem 2rem 3rem;
+      text-align:center;
+      border-bottom:1px solid rgba(200,151,58,.15);
+      position:relative;
+    }
+    .menu-hero::before{
+      content:'';
+      position:absolute;inset:0;
+      background:linear-gradient(rgba(22,12,5,.88),rgba(22,12,5,.88));
+    }
+    .menu-hero h1,.menu-hero p{position:relative;z-index:1}
+    .menu-hero h1{
+      font-family:'Fraunces',serif;
+      font-size:clamp(1.8rem,4vw,2.8rem);
+      color:var(--cream);margin-bottom:.4rem;
+      letter-spacing:-.02em;
+    }
+    .menu-hero h1 em{color:var(--gold);font-style:italic}
+    .menu-hero p{color:var(--muted);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+
+    /* SECTIONS */
+    .menu-section{padding:3rem 2rem;border-bottom:1px solid rgba(255,255,255,.05);max-width:1100px;margin:0 auto}
+
+    .section-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+    .section-emoji{font-size:1.6rem}
+    .section-name{
+      font-family:'Fraunces',serif;
+      font-size:1.6rem;color:var(--gold);
+    }
+    .section-sub{
+      font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+      color:rgba(245,237,224,.5);
+    }
+
+    /* ITEM GRID */
+    .items-grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:.75rem;
+    }
+
+    .item{
+      display:flex;justify-content:space-between;align-items:flex-start;
+      gap:.75rem;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.07);
+      padding:1.1rem 1.2rem;
+      transition:background .2s, border-color .2s;
+    }
+    .item:hover{
+      background:rgba(200,151,58,.06);
+      border-color:rgba(200,151,58,.25);
+    }
+    .item-left{flex:1}
+    .item-name{
+      font-weight:700;font-size:.9rem;color:var(--cream);
+      line-height:1.3;margin-bottom:.18rem;
+    }
+    .item-desc{font-size:.78rem;color:rgba(245,237,224,.55);line-height:1.5}
+    .item-tags{display:flex;gap:.35rem;margin-top:.4rem;flex-wrap:wrap}
+    .tag-popular{
+      font-size:.62rem;font-weight:700;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--gold);
+      background:rgba(200,151,58,.12);
+      padding:.15rem .45rem;
+    }
+    .tag-top{
+      font-size:.62rem;font-weight:700;letter-spacing:.1em;
+      text-transform:uppercase;color:#fff;
+      background:var(--red);
+      padding:.15rem .45rem;
+    }
+    .item-price{
+      font-family:'Fraunces',serif;
+      font-size:1rem;color:var(--gold2);
+      white-space:nowrap;flex-shrink:0;
+      padding-top:.05rem;
+    }
+    .item-price.ask{font-size:.72rem;color:rgba(245,237,224,.5);font-family:'Nunito Sans',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+
+    /* COMBO note */
+    .combo-note{
+      font-size:.75rem;color:rgba(245,237,224,.45);
+      margin-bottom:1.2rem;margin-top:-.5rem;
+      font-style:italic;
+    }
+
+    /* FOOTER */
+    footer{
+      background:var(--dark);
+      border-top:1px solid rgba(200,151,58,.1);
+      padding:2.5rem 2rem;text-align:center;
+    }
+    footer p{color:rgba(245,237,224,.2);font-size:.78rem}
+    footer a{color:var(--gold);text-decoration:none}
+    footer a:hover{text-decoration:underline}
+
+    @media(max-width:640px){
+      .topbar{padding:.75rem 1rem}
+      .topbar-title{display:none}
+      .items-grid{grid-template-columns:1fr}
+      .menu-section{padding:2.5rem 1.25rem}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .item:hover,.menu-section{transition:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <a href="index.html" class="back-btn">← Back</a>
+  <span class="topbar-title">El Palacio Menu</span>
+  <a href="https://www.ubereats.com/store/el-palacio/coKR6Jw5QtOdnkzvro2xEA?diningMode=DELIVERY&sc=SEARCH_SUGGESTION" target="_blank" class="order-btn">Order Online</a>
+</header>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav" id="catNav">
+  <div class="cat-nav-inner" id="catLinks"></div>
+</nav>
+
+<!-- HERO -->
+<main>
+<div class="menu-hero">
+  <h1>Our Full <em>Menu</em></h1>
+  <p>211 E Main St, Bound Brook NJ · (732) 667-7575</p>
+</div>
+
+<div id="menuRoot"></div>
+</main>
+
+<footer>
+  <p>Prices may vary in store · <a href="index.html">← Back to Home</a></p>
+</footer>
+
+<script>
+const menu = [
+  {
+    id:'desayunos', name:'Desayunos', sub:'Breakfasts', emoji:'🍳',
+    items:[
+      {n:'Desayuno Latino',d:'Latin Breakfast',p:'$22.55'},
+      {n:'Desayuno Pura Vida',d:'Costa Rican Breakfast',p:'$21.55'},
+      {n:'Desayuno Pinto Especial',d:'Costarican Breakfast',p:'$24.93'},
+      {n:'Desayuno Catracho',d:'Honduran Breakfast',p:'$21.36'},
+      {n:'Desayuno Mi Pueblo',d:'My Town Breakfast',p:'$20.17'},
+      {n:'Desayuno El Palacio',d:'House Breakfast',p:'$20.17'},
+      {n:'Desayuno Ranchero',d:'Ranch Breakfast',p:'$22.55',pop:true},
+      {n:'Desayuno Gallo Pinto',d:'Costarican Breakfast',p:'$18.98'},
+      {n:'Desayuno Salvadoreño',d:'Salvadorian Breakfast',p:'$22.55'},
+      {n:'Desayuno Regular',d:'Typical Breakfast',p:'$18.98'},
+      {n:'Desayuno El Mexicano',d:'Mexican Breakfast',p:'$20.35'},
+    ]
+  },
+  {
+    id:'aperitivos', name:'Aperitivos', sub:'Appetizers', emoji:'🥟',
+    items:[
+      {n:'Empanada de Carne',d:'Colombian Empanada',p:'$2.50',pop:true},
+      {n:'Empanada de Pollo',d:'Colombian Empanada',p:'$2.50',pop:true},
+      {n:'Tamal de Pollo',d:'Chicken Tamale',p:'$5.36'},
+      {n:'Tamal de Elote',d:'Corn Tamale',p:'$7.08'},
+      {n:'Flautas',d:'Chicken Fried Tacos',p:'$11.84'},
+      {n:'Palillos de Queso y Papas',d:'Mozzarella Sticks',p:'$12.50'},
+      {n:'Alitas con Papas',d:'Chicken Wings with Fries',p:'$15.41'},
+      {n:'Alitas BBQ con Papas',p:'$16.60'},
+      {n:'Alitas Bufalo con Papas',p:'$16.60'},
+      {n:'Alitas Solas',p:'$11.19'},
+      {n:'Chicharrón Orden',d:'Fried Pork',p:'$16.06',pop:true},
+      {n:'Yuca con Chicharrón',d:'Cassava with Fried Pork',p:'$20.82'},
+      {n:'Calamares',d:'Fried Calamari',p:'$15.41'},
+      {n:'Garnachas Chapinas',d:'Corn Tortilla with Beef',p:'$17.79'},
+      {n:'Nachos Mexicanos (Carne)',d:'Mexican Nachos with Beef',p:'$22.55'},
+      {n:'Nachos Mexicanos (Pollo)',d:'Mexican Nachos with Chicken',p:'$22.55'},
+      {n:'Quesadilla Mexicana de Birria',p:'$23.74'},
+      {n:'Quesadilla Mexicana de Carne',p:'$18.98'},
+      {n:'Quesadilla Mexicana de Pollo',p:'$18.98'},
+      {n:'Torta de Carne y Papas Fritas',d:'Beef Sandwich with Fries',p:'$16.60'},
+      {n:'Torta de Pollo y Papas Fritas',d:'Chicken Sandwich with Fries',p:'$16.60'},
+      {n:'Torta de Carne (Sola)',p:'$9.52'},
+      {n:'Torta de Pollo (Sola)',p:'$9.52'},
+    ]
+  },
+  {
+    id:'baleadas', name:'Baleadas', emoji:'🫓',
+    items:[
+      {n:'Baleada Todo + Carne',p:'$7.14',top:'#1 Most Liked'},
+      {n:'Baleada con Todo',p:'$5.95',pop:true},
+      {n:'Baleada Sencilla + Carne',p:'$7.14'},
+      {n:'Baleada Sencilla + Aguacate',p:'$6.25'},
+      {n:'Baleada Sencilla',p:'$4.16'},
+      {n:'Burrito Chapin',p:'$13.69'},
+    ]
+  },
+  {
+    id:'pupusas-maiz', name:'Pupusas Maíz', sub:'Corn Pupusas', emoji:'🫔',
+    comboNote:'Individual pupusas $4.38–$5.63 · Combo deals (6 pupusas + sides) $26.25–$30.00',
+    items:[
+      {n:'P. Revuelta',p:'$4.46',pop:true},
+      {n:'P. Queso',p:'$4.46'},
+      {n:'P. Frijol-Queso',p:'$4.46'},
+      {n:'P. Chicharrón',p:'$5.06',pop:true},
+      {n:'P. Pollo-Queso',p:'$5.06'},
+      {n:'P. Loroco-Queso',p:'$4.46'},
+      {n:'P. Ayote-Queso',p:'$4.46'},
+      {n:'P. Coqueta',p:'$5.06'},
+      {n:'P. Camarón-Queso',p:'$5.06'},
+      {n:'P. Suprema',p:'$5.06'},
+      {n:'P. Frijol',p:'$4.46'},
+      {n:'P. Chicharrón-Frijol',p:'$5.06'},
+      {n:'P. Queso y Jalapeño',p:'$5.06'},
+      {n:'P. Frijol-Queso-Loroco',p:'$5.06'},
+      {n:'P. Birria',p:'$5.65'},
+      {n:'Combo P. Revueltas',p:'$26.78',pop:true},
+      {n:'Combo P. Frijol y Queso',p:'$26.78'},
+      {n:'Combo P. Queso',p:'$26.78'},
+      {n:'Combo P. Loroco',p:'$26.78'},
+      {n:'Combo P. Frijol (Solo)',p:'$26.78'},
+      {n:'Combo P. Ayote',p:'$26.78'},
+      {n:'Combo P. Chicharrón',p:'$30.00'},
+      {n:'Combo P. Frijol, Queso y Loroco',p:'$30.34'},
+      {n:'Combo P. Supremas',p:'$30.34'},
+      {n:'Combo P. Coquetas',p:'$30.34'},
+      {n:'Combo P. Chicharrón-Frijol',p:'$30.34'},
+    ]
+  },
+  {
+    id:'pupusas-arroz', name:'Pupusas Arroz', sub:'Rice Pupusas', emoji:'🍚',
+    comboNote:'Individual pupusas $4.38–$5.63 · Combo deals (6 pupusas + sides) $26.25–$30.00',
+    items:[
+      {n:'P. Arroz Revuelta',p:'$4.76',pop:true},
+      {n:'P. Arroz Pollo-Queso',p:'$4.76',pop:true},
+      {n:'P. Arroz Queso',p:'$4.76',pop:true},
+      {n:'P. Arroz Loroco-Queso',p:'$4.76'},
+      {n:'P. Arroz Suprema',p:'$4.76',pop:true},
+      {n:'P. Arroz Camarón-Queso',p:'$4.76',pop:true},
+      {n:'P. Arroz Ayote-Queso',p:'$4.76'},
+      {n:'P. Arroz Coqueta',p:'$4.76'},
+      {n:'P. Arroz Frijol (Solo)',p:'$4.76'},
+      {n:'P. Arroz Frijol-Queso',p:'$4.76'},
+      {n:'P. Arroz Chicharrón (Solo)',p:'$4.76'},
+      {n:'P. Arroz Chicharrón-Frijol',p:'$4.76'},
+      {n:'P. Arroz Queso y Jalapeño',p:'$4.76'},
+      {n:'P. Arroz Frijol, Queso y Loroco',p:'$4.76'},
+      {n:'P. Arroz Birria',p:'$5.65',pop:true},
+      {n:'Combo P. Arroz Chicharrón',p:'$30.34'},
+      {n:'Combo P. Arroz Loroco',p:'$28.56'},
+      {n:'Combo P. Arroz Queso',p:'$28.56'},
+      {n:'Combo P. Arroz Revuelta',p:'$28.56'},
+      {n:'Combo P. Arroz Ayote',p:'$28.56'},
+      {n:'Combo P. Arroz Frijol y Queso',p:'$28.56'},
+      {n:'Combo P. Arroz Frijol (Solo)',p:'$28.56'},
+      {n:'Combo P. Arroz Chicharrón-Frijol',p:'$30.34'},
+      {n:'Combo P. Arroz Frijol, Queso y Loroco',p:'$30.34'},
+      {n:'Combo P. Arroz Coquetas',p:'$30.34'},
+      {n:'Combo P. Arroz Supremas',p:'$30.34'},
+    ]
+  },
+  {
+    id:'carnes', name:'Carnes y Pollo', sub:'Beef & Chicken', emoji:'🥩',
+    items:[
+      {n:'Carne Asada',d:'Grilled Beef',p:'$22.55'},
+      {n:'Arroz con Pollo',d:'Chicken with Rice',p:'$22.55'},
+      {n:'Pollo con Tajadas',d:'Fried Chicken Honduran Style',p:'$22.55'},
+      {n:'Bandeja Paisa',d:'Colombian Platter',p:'$28.50'},
+      {n:'Pollo al Horno',d:'Baked Chicken',p:'$18.69'},
+      {n:'Pollo al Pueblo',d:'Chicken Scampi Style',p:'$26.19'},
+      {n:'Milanesa de Carne',d:'Breaded Chicken or Beef',p:'$23.74'},
+      {n:'Milanesa de Pollo',p:'$23.74'},
+      {n:'Carne Catracha',d:'Honduran Steak',p:'$28.50'},
+      {n:'Pechuga a la Plancha',d:'Grilled Chicken Breast',p:'$22.55',pop:true},
+      {n:'Pechuga Latina',p:'$23.74'},
+      {n:'Pechuga con Hongos',p:'$26.19'},
+      {n:'Churrasco',d:'Grilled Skirt Steak',p:'$42.78'},
+      {n:'Asado Chapin',d:'Grilled Steak Guatemala Style',p:'$33.26'},
+      {n:'Chuleta Ahumada',p:'$21.19'},
+      {n:'Mar y Tierra',d:'Surf & Turf',p:'$42.78'},
+    ]
+  },
+  {
+    id:'ensaladas', name:'Ensaladas', sub:'Salads', emoji:'🥗',
+    items:[
+      {n:'Ensalada de Pollo',d:'Chicken Salad',p:'$22.55'},
+      {n:'Ensalada de Aguacate',d:'Avocado Salad',p:'$14.22',pop:true},
+      {n:'Ensalada de Camarones',d:'Shrimp Salad',p:'$23.74'},
+    ]
+  },
+  {
+    id:'mexicana', name:'Comida Mexicana', sub:'Mexican Food', emoji:'🌮',
+    items:[
+      {n:'Enchiladas Rancheras de Carne',d:'Rancher Enchilada',p:'$16.19'},
+      {n:'Enchiladas Rancheras de Pollo',p:'$16.19'},
+      {n:'Fajita Mixta',d:'Mixed Fajita',p:'$31.19'},
+      {n:'Nachos Mexicanos de Carne',d:'Mexican Nachos',p:'$22.44'},
+      {n:'Nachos Mexicanos de Pollo',p:'$22.44'},
+      {n:'Sopes Mexicanos de Carne',d:'Corn Tortilla with Beef or Chicken',p:'$18.69',pop:true},
+      {n:'Sopes Mexicanos de Pollo',p:'$18.69'},
+      {n:'Quesadilla Mexicana de Birria',p:'$23.74'},
+    ]
+  },
+  {
+    id:'tacos', name:'Tacos Mexicanos', emoji:'🌯',
+    items:[
+      {n:'Tacos de Carne Asada',p:'$22.44',pop:true},
+      {n:'Tacos Al Pastor',p:'$22.44'},
+      {n:'Tacos de Pollo',p:'$22.44'},
+      {n:'Tacos de Lengua',p:'$22.44'},
+      {n:'Tacos de Camarón',p:'$22.44'},
+      {n:'Tacos de Birria',p:'$23.69',pop:true},
+    ]
+  },
+  {
+    id:'costarica', name:'Comida Costa Rica', emoji:'🇨🇷',
+    items:[
+      {n:'Casado Costarricense',d:'Grilled Chicken or Beef with Onions',p:'$28.69'},
+      {n:'Chifrijo',d:'Costa Rican Taco Bowl',p:'$21.19'},
+      {n:'Chorreadas',d:'Costarican Corn Pancake',p:'$16.19'},
+      {n:'Gallo Pinto',p:'$18.69'},
+      {n:'Pinto Especial Costarricense',d:'Costa Rican Special Breakfast',p:'$22.44'},
+      {n:'Tacos Ticos',d:'Costa Rican Tacos',p:'$16.19',pop:true},
+    ]
+  },
+  {
+    id:'mariscos', name:'Mariscos', sub:'Seafood', emoji:'🦐',
+    items:[
+      {n:'Arroz Chaufa',d:'Peruvian Rice Style',p:'$28.50'},
+      {n:'Ceviche de Camarones',d:'Shrimp Ceviche',p:'$27.31'},
+      {n:'Mojarra Frita',d:'Fried Fish',p:'$33.26'},
+      {n:'Mojarra al Grill',p:'$33.26'},
+      {n:'Camarones al Ajillo',d:'Shrimp in Garlic',p:'$26.12'},
+      {n:'Camarones al Pueblo',d:'Shrimp Scampi Style',p:'$26.12'},
+      {n:'Camarones Empanizados',d:'Breaded Shrimp',p:'$26.12',pop:true},
+      {n:'Camarones a la Plancha',p:'$26.12'},
+      {n:'Filete al Vino Blanco',d:'Fish Fillet in White Wine',p:'$26.12'},
+      {n:'Filete al Pueblo',p:'$26.12'},
+      {n:'Filete a la Plancha',p:'$26.12'},
+      {n:'Filete al Ajillo',p:'$26.12'},
+      {n:'Filete Empanizado',d:'Breaded Fish Fillet',p:'$26.12'},
+      {n:'Salmón a la Parrilla',d:'Grilled Salmon',p:'$32.07'},
+      {n:'Picada de Mariscos',p:'$32.07'},
+    ]
+  },
+  {
+    id:'especiales', name:'Platos Especiales', sub:'Special Plates', emoji:'⭐',
+    items:[
+      {n:'Bistec Encebollado',d:'Grilled Steak with Onions',p:'$24.93'},
+      {n:'Lomo Saltado de Carne',d:'Skirt Steak or Beef Tenderloin',p:'$27.31'},
+      {n:'Lomo Saltado de Pollo',p:'$27.31'},
+      {n:'Pasta con Camarones',d:'Shrimp Pasta',p:'$26.12'},
+      {n:'Pasta con Pollo',d:'Chicken Pasta',p:'$26.12'},
+    ]
+  },
+  {
+    id:'sopas', name:'Sopas', sub:'Soups', emoji:'🍲',
+    items:[
+      {n:'Sopa de Pollo',d:'Chicken Soup',p:'$17.79'},
+      {n:'Sopa De Res',d:'Beef Soup',p:'$19.64'},
+      {n:'Sopa de Mondongo',d:'Tripe Soup',p:'$22.55'},
+      {n:'Sancocho de Cola',d:'Oxtail Soup',p:'$23.74'},
+      {n:'Sopa de Camarones',d:'Shrimp Soup',p:'$30.88'},
+      {n:'Sopa de Mariscos',d:'Seafood Soup',p:'$33.26'},
+      {n:'Sopa de Pescado',p:'$33.26'},
+    ]
+  },
+  {
+    id:'infantil', name:'Menú Infantil', sub:"Kids' Menu", emoji:'🧒',
+    items:[
+      {n:'Plátano con Crema',d:'Sweet Plantains with Sour Cream',p:'$8.27'},
+      {n:'Salchipapas',d:'French Fries with Hot Dog',p:'$13.03'},
+      {n:'Deditos de Pollo',d:'Chicken Fingers',p:'$14.22'},
+      {n:'Alitas con Papas',d:'Chicken Wings with Fries',p:'$15.41'},
+      {n:'Churros',p:'$9.46'},
+      {n:'Hot Dogs',p:'$9.46'},
+      {n:'Hamburguesa con Papas',d:'Burger with Fries',p:'$14.22'},
+      {n:'Sandwich de Pollo',d:'Chicken Sandwich',p:'$9.46'},
+      {n:'Desayuno Infantil',d:'Kids Breakfast',p:'$14.22'},
+      {n:'Pancakes (3)',p:'$9.94'},
+      {n:'Torta de Carne y Papas Fritas',d:'Beef Sandwich with Fries',p:'$16.60'},
+      {n:'Torta de Pollo y Papas Fritas',d:'Chicken Sandwich with Fries',p:'$16.60'},
+    ]
+  },
+  {
+    id:'sides', name:'Sides / Órdenes Adicionales', emoji:'🥗',
+    items:[
+      {n:'Aguacate Orden',p:'$5.95',pop:true},
+      {n:'Media Orden de Crema',p:'$2.50',pop:true},
+      {n:'Arroz Amarillo Orden',p:'$4.76'},
+      {n:'Arroz Blanco Orden',p:'$5.95'},
+      {n:'Bote Grande Escabeche',p:'$15.00'},
+      {n:'Bote Mediano Escabeche',p:'$7.50'},
+      {n:'Bote Repollo Grande',p:'$15.00'},
+      {n:'Bote Repollo Mediano',p:'$7.50'},
+      {n:'Casamiento/Pinto Orden',p:'$4.76'},
+      {n:'Cebolla Pollo con Tajadas',p:'$6.25'},
+      {n:'Cebollin Orden',p:'$3.75'},
+      {n:'Champiñones Orden',p:'$6.25'},
+      {n:'Chimol Orden',p:'$6.25'},
+      {n:'Chips con Salsa',p:'$5.00'},
+      {n:'Chips con Salsa (Doble)',p:'$6.25'},
+      {n:'Chorizo Colombiano Orden',p:'$6.25'},
+      {n:'Churrasco Solo',p:'$27.44'},
+      {n:'Coditos Orden',p:'$6.25'},
+      {n:'Crema Orden',p:'$4.76'},
+      {n:'Crema Pueblo Viejo Orden',p:'$7.44'},
+      {n:'Ensalada Rusa Orden',p:'$6.25'},
+      {n:'Ensalada Verde Orden',p:'$6.25'},
+      {n:'Frijol Entero Negro Orden',p:'$5.95',pop:true},
+      {n:'Frijol Molido Rojo Orden',p:'$6.25'},
+      {n:'Frijol Refrito Orden',p:'$6.25'},
+      {n:'Frijoles Bandeja Paisa Orden',p:'$7.44'},
+      {n:'Guacamol con Chips',p:'$10.65'},
+      {n:'Guacamol Orden',p:'$8.27'},
+      {n:'Huevo Orden',p:'$6.25'},
+      {n:'Jalapeño Orden',p:'$1.79'},
+      {n:'Limon (1)',p:'$1.19',pop:true},
+      {n:'Maduro CON CREMA Orden',p:'$5.95'},
+      {n:'Maduro SOLO Orden',p:'$4.76'},
+      {n:'Media Orden Encebollado',p:'$2.50'},
+      {n:'Media Orden Salsa Chaufa',p:'$1.88'},
+      {n:'Papas Fritas Orden',p:'$5.95',pop:true},
+      {n:'Pechuga de Pollo Sola',p:'$13.69'},
+      {n:'Queso Frito Orden',p:'$5.00'},
+      {n:'Queso Orden',p:'$5.00'},
+      {n:'Salchicha Orden (3)',p:'$6.25'},
+      {n:'Salsa Chaufa Orden Completa',p:'$6.25'},
+      {n:'Tajadas Orden',p:'$5.95'},
+      {n:'Tira de Chicharrón Orden',p:'$9.94'},
+      {n:'Tortilla de Harina (1)',p:'$2.08'},
+      {n:'Tortilla de Maíz (1)',p:'$0.89',pop:true},
+      {n:'Tortillas de Taco (3)',p:'$1.88'},
+      {n:'Tostones Orden',p:'$5.95',pop:true},
+      {n:'Yuca Orden',p:'$4.76'},
+    ]
+  },
+  {
+    id:'frescos', name:'Frescos', emoji:'🧃',
+    items:[
+      {n:'Fresco Maracuyá',p:'$4.50'},
+      {n:'Fresco Horchata',p:'$4.50'},
+    ]
+  },
+  {
+    id:'jugos', name:'Jugos Natural', sub:'Fresh Juices', emoji:'🍊',
+    items:[
+      {n:'Jugo Natural Naranja',p:'$6.95',pop:true},
+      {n:'Jugo Natural Zanahoria',p:'$6.95'},
+      {n:'Jugo Nat Zanahoria y Naranja',p:'$6.95'},
+      {n:'Jugo Vuelve a la Vida',d:'Orange, Carrots & Beets',p:'$6.95'},
+      {n:'Jugo Natural Remolacha (Small)',p:'$11.19'},
+    ]
+  },
+  {
+    id:'batidos', name:'Batidos de Frutas', sub:'Fruit Shakes & Frappes', emoji:'🥤',
+    items:[
+      {n:'Batido Mora',p:'$8.27'},
+      {n:'Batido Banano',p:'$8.27'},
+      {n:'Batido Fresa',p:'$8.27'},
+      {n:'Batido Fresa-Banano',p:'$9.46'},
+      {n:'Batido Mango',p:'$8.27'},
+      {n:'Batido Guanabana',p:'$8.27'},
+      {n:'Batido Piña',p:'$8.27'},
+      {n:'Batido Papaya',p:'$8.27'},
+      {n:'Batido Maracuyá',p:'$8.27',pop:true},
+      {n:'Café Helado',p:'$9.46'},
+      {n:'Fresa-Limonada',p:'$9.46',pop:true},
+      {n:'Limonada',p:'$6.95'},
+      {n:'Piña Colada',p:'$9.46'},
+      {n:'Frappe Taro',p:'$8.69'},
+      {n:'Frappe Sandía',p:'$8.69'},
+      {n:'Frappe Coco',p:'$8.69'},
+      {n:'Frappe Horchata',p:'$8.69',pop:true},
+    ]
+  },
+  {
+    id:'sodas-lata', name:'Sodas en Lata', sub:'Canned Sodas', emoji:'🥫',
+    items:[
+      {n:'Coca-Cola, Lata',p:'$2.38'},
+      {n:'Diet Coke, Lata',p:'$2.38'},
+      {n:'Fanta Naranja, Lata',p:'$2.38',pop:true},
+      {n:'Fanta Uva, Lata',p:'$2.38'},
+      {n:'Pepsi, Lata',p:'$2.38'},
+      {n:'Sprite, Lata',p:'$2.38'},
+      {n:'Arizona',p:'$2.50'},
+      {n:'Brisk, Lata',p:'$2.38'},
+      {n:'Coco Grande',p:'$3.57'},
+      {n:'Ginger Ale, Lata',p:'$2.38'},
+      {n:'Inca Kola, Lata',p:'$2.38'},
+      {n:"Jugo Natura's",p:'$2.38'},
+      {n:'Seltzer, Lata',p:'$2.38'},
+      {n:'Seltzer Preparada (Limón y Sal)',p:'$5.36'},
+    ]
+  },
+  {
+    id:'sodas-botella', name:'Sodas en Botella', sub:'Bottled Drinks', emoji:'🍶',
+    items:[
+      {n:'Coca-Cola, Plastic Bottle',p:'$3.57'},
+      {n:'Diet Coke, Plastic Bottle',p:'$3.57'},
+      {n:'Pepsi, Plastic Bottle',p:'$3.57',pop:true},
+      {n:'Sprite, Plastic Bottle',p:'$3.57'},
+      {n:'Fanta, Plastic Bottle',p:'$3.57'},
+      {n:'Inca Kola, Plastic Bottle',p:'$3.57',pop:true},
+      {n:'Agua Grande, Plastic',p:'$2.38',pop:true},
+      {n:'Agua Pequeña, Plastic',p:'$1.56'},
+      {n:'Aloe',p:'$3.75'},
+      {n:'Arizona',p:'$2.50'},
+      {n:'Colombiana',p:'$3.75'},
+      {n:'Jarrito Guava',p:'$3.57'},
+      {n:'Jarrito Mandarina',p:'$3.57'},
+      {n:'Jarrito Tamarindo',p:'$3.57'},
+      {n:'Malta Goya',p:'$3.75'},
+      {n:'Postobon',p:'$3.75'},
+      {n:'Snapple',p:'$3.57'},
+      {n:'Uva, Plastic Bottle',p:'$3.75'},
+    ]
+  },
+  {
+    id:'energizantes', name:'Bebidas Energizantes', sub:'Energy Drinks', emoji:'⚡',
+    items:[
+      {n:'Red Bull Peque',p:'$3.57'},
+      {n:'Gatorade',p:'$2.98'},
+      {n:'Monster',p:'$4.76',pop:true},
+    ]
+  },
+  {
+    id:'ninos', name:'Bebidas Niños', sub:"Kids' Drinks", emoji:'🧒',
+    items:[
+      {n:'Jugo de Manzana Tropicana',p:'$2.38'},
+      {n:'Sunny D',p:'$2.38'},
+    ]
+  },
+  {
+    id:'calientes', name:'Bebidas Calientes', sub:'Hot Drinks', emoji:'☕',
+    items:[
+      {n:'Café Small ToGo',p:'$2.38',pop:true},
+      {n:'Café Large ToGo',p:'$2.98'},
+      {n:'Expreso Shot',p:'$1.79'},
+      {n:'Expreso Grande ToGo',p:'$4.38'},
+      {n:'Latté',p:'$5.89'},
+      {n:'Capuccino',p:'$5.89'},
+      {n:'Chocolate de la Abuelita',p:'$6.19',pop:true},
+      {n:'Chocolate Regular Small',p:'$2.98'},
+      {n:'Chocolate Regular Large',p:'$4.16'},
+      {n:'Atol de Elote',p:'$5.95',pop:true},
+      {n:'Té Chai',p:'$3.57'},
+      {n:'Té Grande',p:'$4.16'},
+      {n:'Vaso Leche Small',p:'$2.38'},
+      {n:'Vaso Leche Large',p:'$3.57'},
+    ]
+  },
+  {
+    id:'panaderia', name:'Panadería', sub:'Bakery', emoji:'🥐',
+    items:[
+      {n:'Concha',p:'$1.49'},
+      {n:'Pan de Bono',p:'$2.50'},
+      {n:'Pan de Bono con Arequipe',p:'$3.13'},
+      {n:'Pan Chicharrón',p:'$3.75'},
+      {n:'Budin',p:'$2.98'},
+      {n:'Croissant',p:'$2.38'},
+      {n:'Enmantecado',p:'$3.13'},
+      {n:'Flauta de Piña',p:'$3.75',pop:true},
+      {n:'Galleta de Maíz',p:'$2.50'},
+      {n:'Galletita',p:'$0.60'},
+      {n:'Gusano',p:'$1.49'},
+      {n:'Magdalena',p:'$3.75'},
+      {n:'Marquesote',p:'$2.38'},
+      {n:'Ojito',p:'$1.19'},
+      {n:'Pañuelo',p:'$3.75'},
+      {n:'Quesadilla Gordita',p:'$2.98',pop:true},
+      {n:'Quesadilla Entera',p:'$7.14'},
+      {n:'Quesadilla Cuadrada',p:'$2.98'},
+      {n:'Royal',p:'$1.49'},
+      {n:'Salporita',p:'$1.19'},
+      {n:'Semita',p:'$1.49'},
+      {n:'Tostadas Largas (2)',p:'$1.19'},
+      {n:'Tostadas Redondas (2)',p:'$1.19'},
+    ]
+  },
+  {
+    id:'postres', name:'Postres', sub:'Desserts', emoji:'🎂',
+    items:[
+      {n:'Flan Slice',p:'$8.27'},
+      {n:'Oreo Cake Slice',p:'$7.08'},
+      {n:'Tiramisú Cake Slice',p:'$7.08'},
+      {n:'Tres Leches Cake Slice',p:'$7.08'},
+    ]
+  },
+  {
+    id:'promos', name:'Promociones To Go', sub:'To-Go Deals', emoji:'📦',
+    items:[
+      {n:'Combo Palacios',p:'$59.95'},
+      {n:'Combo Típico',p:'$66.00'},
+    ]
+  },
+];
+
+// Build category nav
+const catLinks = document.getElementById('catLinks');
+menu.forEach(cat => {
+  const a = document.createElement('a');
+  a.className = 'cat-link';
+  a.href = '#' + cat.id;
+  a.textContent = cat.name;
+  catLinks.appendChild(a);
+});
+
+// Render menu sections
+const root = document.getElementById('menuRoot');
+menu.forEach(cat => {
+  const sec = document.createElement('section');
+  sec.className = 'menu-section';
+  sec.id = cat.id;
+
+  let headerHTML = `<div class="section-header">
+    <span class="section-emoji">${cat.emoji}</span>
+    <div>
+      <div class="section-name">${cat.name}</div>
+      ${cat.sub ? `<div class="section-sub">${cat.sub}</div>` : ''}
+    </div>
+  </div>`;
+
+  let comboNote = cat.comboNote ? `<p class="combo-note">${cat.comboNote}</p>` : '';
+
+  let itemsHTML = '<div class="items-grid">';
+  cat.items.forEach(item => {
+    const tags = [
+      item.top ? `<span class="tag-top">${item.top}</span>` : '',
+      item.pop ? `<span class="tag-popular">Popular</span>` : ''
+    ].filter(Boolean).join('');
+
+    const priceHTML = item.p === null
+      ? `<span class="item-price ask">See options</span>`
+      : `<span class="item-price">${item.p}</span>`;
+
+    itemsHTML += `<div class="item">
+      <div class="item-left">
+        <div class="item-name">${item.n}</div>
+        ${item.d ? `<div class="item-desc">${item.d}</div>` : ''}
+        ${tags ? `<div class="item-tags">${tags}</div>` : ''}
+      </div>
+      ${priceHTML}
+    </div>`;
+  });
+  itemsHTML += '</div>';
+
+  sec.innerHTML = headerHTML + comboNote + itemsHTML;
+  root.appendChild(sec);
+});
+
+// Active category highlight on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.cat-link').forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.cat-link[href="#${e.target.id}"]`);
+      if (active) {
+        active.classList.add('active');
+        active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+      }
+    }
+  });
+}, {rootMargin:'-50% 0px -50% 0px'});
+
+document.querySelectorAll('.menu-section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
