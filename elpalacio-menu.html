@@ -95,7 +95,7 @@
     .menu-section{padding:3rem 2rem;border-bottom:1px solid rgba(255,255,255,.05);max-width:1100px;margin:0 auto}
 
     .section-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
-    .section-emoji{font-size:1.6rem}
+    .section-emoji{display:none}
     .section-name{
       font-family:'Fraunces',serif;
       font-size:1.6rem;color:var(--gold);
@@ -130,18 +130,7 @@
     }
     .item-desc{font-size:.78rem;color:rgba(245,237,224,.55);line-height:1.5}
     .item-tags{display:flex;gap:.35rem;margin-top:.4rem;flex-wrap:wrap}
-    .tag-popular{
-      font-size:.62rem;font-weight:700;letter-spacing:.1em;
-      text-transform:uppercase;color:var(--gold);
-      background:rgba(200,151,58,.12);
-      padding:.15rem .45rem;
-    }
-    .tag-top{
-      font-size:.62rem;font-weight:700;letter-spacing:.1em;
-      text-transform:uppercase;color:#fff;
-      background:var(--red);
-      padding:.15rem .45rem;
-    }
+    .tag-popular,.tag-top,.item-tags{display:none}
     .item-price{
       font-family:'Fraunces',serif;
       font-size:1rem;color:var(--gold2);
@@ -194,6 +183,7 @@
 </nav>
 
 <!-- HERO -->
+<!-- REPLACE: swap the background-image in .menu-hero CSS (or set it inline here) with a real photo of the restaurant or food -->
 <main>
 <div class="menu-hero">
   <h1>Our Full <em>Menu</em></h1>
